@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>GuidePath - Career Guidance Portal</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f3ff;
+    color: #333;
+}
+
+/* Navigation */
+
+nav {
+    background: #ffffff;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #6654c5;
+}
+
+nav a {
+    text-decoration: none;
+    color: #444;
+    margin: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #7654c5;
+}
+
+/* Sections */
+
+.page {
+    display: none;
+    padding: 35px 20px;
+    min-height: 75vh;
+}
+
+.page.active {
+    display: block;
+}
+
+/* Home */
+
+.hero {
+    background: linear-gradient(120deg, #667eea, #764ba2);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+    border-radius: 15px;
+}
+
+.hero h1 {
+    font-size: 42px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.btn {
+    background: #6654c5;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: #48369c;
+}
+
+.hero .btn {
+    background: white;
+    color: #6654c5;
+    font-weight: bold;
+}
+
+/* Feature cards */
+
+.features {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    width: 230px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.feature-card h3 {
+    color: #6654c5;
+}
+
+/* Forms */
+
+.container {
+    background: white;
+    padding: 30px;
+    max-width: 450px;
+    margin: 25px auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #ddd;
+}
+
+h2 {
+    color: #6654c5;
+    text-align: center;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 15px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border: 2px solid #7654c5;
+}
+
+.container .btn {
+    width: 100%;
+}
+
+/* Results */
+
+.result {
+    background: #f0edff;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 10px;
+    display: none;
+    line-height: 1.7;
+}
+
+.result h3 {
+    color: #6654c5;
+}
+
+.result ul {
+    padding-left: 22px;
+}
+
+footer {
+    background: #30265e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media(max-width: 700px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 13px;
+        margin: 6px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">GuidePath ✨</div>
+
+    <div>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('register')">Register</a>
+        <a onclick="showPage('aptitude')">Assessment</a>
+        <a onclick="showPage('course')">Courses</a>
+        <a onclick="showPage('scholarship')">Scholarships</a>
+        <a onclick="showPage('dashboard')">Dashboard</a>
+    </div>
+</nav>
+
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <h1>Welcome to GuidePath!</h1>
+
+        <h2 style="color:white">
+            Your Future, Our Guidance
+        </h2>
+
+        <p>
+            Discover your interests, identify your strengths,
+            explore educational opportunities and build
+            a successful career with GuidePath.
+        </p>
+
+        <button class="btn"
+        onclick="showPage('register')">
+            Get Started →
+        </button>
+
+    </div>
+
+    <div class="features">
+
+        <h2>Explore Our Services</h2>
+
+        <div class="card-container">
+
+            <div class="feature-card">
+                <h3>🎯 Aptitude Assessment</h3>
+                <p>Discover your talents, skills and interests.</p>
+                <button class="btn"
+                onclick="showPage('aptitude')">
+                    Explore
+                </button>
+            </div>
+
+            <div class="feature-card">
+                <h3>🎓 Course Finder</h3>
+                <p>Find courses that match your interests.</p>
+                <button class="btn"
+                onclick="showPage('course')">
+                    Explore
+                </button>
+            </div>
+
+            <div class="feature-card">
+                <h3>🏫 College Finder</h3>
+                <p>Explore educational pathways and colleges.</p>
+                <button class="btn"
+                onclick="showPage('course')">
+                    Explore
+                </button>
+            </div>
+
+            <div class="feature-card">
+                <h3>🏆 Scholarships</h3>
+                <p>Discover scholarship and entrance exam options.</p>
+                <button class="btn"
+                onclick="showPage('scholarship')">
+                    Explore
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- REGISTRATION PAGE -->
+
+<section id="register" class="page">
+
+    <div class="container">
+
+        <h2>Student Registration</h2>
+
+        <form id="registerForm">
+
+            <label>Student Name:</label>
+            <input type="text" id="name"
+            placeholder="Enter your name" required>
+
+            <label>Age:</label>
+            <input type="number" id="age"
+            placeholder="Enter your age" min="1" max="100" required>
+
+            <label>Phone Number:</label>
+            <input type="tel" id="phone"
+            placeholder="Enter 10 digit phone number"
+            pattern="[0-9]{10}" required>
+
+            <label>Email:</label>
+            <input type="email" id="email"
+            placeholder="Enter your email" required>
+
+            <button class="btn" type="submit">
+                Register
+            </button>
+
+        </form>
+
+        <div id="registerResult" class="result"></div>
+
+    </div>
+
+</section>
+
+
+<!-- APTITUDE PAGE -->
+
+<section id="aptitude" class="page">
+
+    <div class="container">
+
+        <h2>Aptitude & Interest Assessment</h2>
+
+        <form id="aptitudeForm">
+
+            <label>Aptitude Score (0-100):</label>
+            <input type="number" id="score"
+            min="0" max="100"
+            placeholder="Enter your score" required>
+
+            <label>Select Your Interest:</label>
+            <select id="interest" required>
+                <option value="">Choose your interest</option>
+                <option value="Computer">Computer Science</option>
+                <option value="Medicine">Medicine</option>
+                <option value="Business">Business</option>
+                <option value="Arts">Arts and Design</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Science">Science</option>
+            </select>
+
+            <label>Your Skills:</label>
+            <textarea id="skills"
+            placeholder="Example: Coding, Mathematics, Communication"
+            required></textarea>
+
+            <button class="btn" type="submit">
+                Submit Assessment
+            </button>
+
+        </form>
+
+        <div id="aptitudeResult" class="result"></div>
+
+    </div>
+
+</section>
+
+
+<!-- COURSE FINDER PAGE -->
+
+<section id="course" class="page">
+
+    <div class="container">
+
+        <h2>Course & College Finder</h2>
+
+        <form id="courseForm">
+
+            <label>Student Name:</label>
+            <input type="text" id="studentName"
+            placeholder="Enter your name" required>
+
+            <label>Qualification:</label>
+            <select id="qualification" required>
+                <option value="">Select qualification</option>
+                <option>10th Standard</option>
+                <option>12th Standard - Science</option>
+                <option>12th Standard - Commerce</option>
+                <option>12th Standard - Arts</option>
+                <option>Diploma</option>
+                <option>Undergraduate</option>
+            </select>
+
+            <label>Interested Course:</label>
+            <select id="courseChoice" required>
+                <option value="">Select a course</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                <option value="Medicine">Medicine</option>
+                <option value="Business">Business Administration</option>
+                <option value="Design">Design</option>
+                <option value="Engineering">Engineering</option>
+            </select>
+
+            <button class="btn" type="submit">
+                Find Courses
+            </button>
+
+        </form>
+
+        <div id="courseResult" class="result"></div>
+
+    </div>
+
+</section>
+
+
+<!-- SCHOLARSHIP PAGE -->
+
+<section id="scholarship" class="page">
+
+    <div class="container">
+
+        <h2>Scholarship & Exam Information</h2>
+
+        <form id="scholarshipForm">
+
+            <label>Student Name:</label>
+            <input type="text" id="scholarName"
+            placeholder="Enter your name" required>
+
+            <label>Qualification:</label>
+            <select id="scholarQualification" required>
+                <option value="">Select qualification</option>
+                <option>10th Standard</option>
+                <option>12th Standard</option>
+                <option>Diploma</option>
+                <option>Undergraduate</option>
+            </select>
+
+            <label>Select Information:</label>
+            <select id="choice" required>
+                <option value="">Choose information</option>
+                <option value="Scholarship">Scholarship</option>
+                <option value="Entrance Exam">Entrance Exam</option>
+            </select>
+
+            <button class="btn" type="submit">
+                Get Information
+            </button>
+
+        </form>
+
+        <div id="scholarResult" class="result"></div>
+
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD PAGE -->
+
+<section id="dashboard" class="page">
+
+    <div class="container">
+
+        <h2>Student Dashboard</h2>
+
+        <div id="dashboardContent">
+            <p style="text-align:center">
+                Register to view your student dashboard.
+            </p>
+        </div>
+
+        <button class="btn" onclick="showPage('register')">
+            Register Student
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <h3>GuidePath</h3>
+    <p>Your Career, Your Future.</p>
+    <p>© 2026 GuidePath. All Rights Reserved.</p>
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+
+    let pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    if(pageId === "dashboard") {
+        loadDashboard();
+    }
+
+    window.scrollTo(0, 0);
+}
+
+
+// GET SAVED STUDENT
+
+function getStudent() {
+    return JSON.parse(localStorage.getItem("guideStudent")) || null;
+}
+
+
+// REGISTRATION
+
+document.getElementById("registerForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let student = {
+        name: document.getElementById("name").value.trim(),
+        age: document.getElementById("age").value,
+        phone: document.getElementById("phone").value,
+        email: document.getElementById("email").value
+    };
+
+    localStorage.setItem(
+        "guideStudent",
+        JSON.stringify(student)
+    );
+
+    document.getElementById("registerResult").style.display = "block";
+
+    document.getElementById("registerResult").innerHTML =
+    "<h3>Registration Successful! 🎉</h3>" +
+    "<p>Welcome, " + escapeHTML(student.name) +
+    "! Your details have been saved.</p>";
+
+    this.reset();
+});
+
+
+// SAFE TEXT DISPLAY
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+
+// APTITUDE ASSESSMENT
+
+document.getElementById("aptitudeForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let score = Number(document.getElementById("score").value);
+    let interest = document.getElementById("interest").value;
+    let skills = document.getElementById("skills").value.trim();
+
+    let level;
+
+    if(score >= 80) {
+        level = "Excellent";
+    }
+    else if(score >= 60) {
+        level = "Good";
+    }
+    else if(score >= 40) {
+        level = "Average";
+    }
+    else {
+        level = "Needs Improvement";
+    }
+
+    let recommendations = {
+        Computer: "Computer Science, Software Development, AI and Data Science",
+        Medicine: "Medicine, Nursing, Pharmacy and Biotechnology",
+        Business: "Business Administration, Finance and Marketing",
+        Arts: "Graphic Design, Animation and Fine Arts",
+        Engineering: "Mechanical, Civil, Electrical and Computer Engineering",
+        Science: "Physics, Chemistry, Mathematics and Research"
+    };
+
+    let result = {
+        score: score,
+        interest: interest,
+        skills: skills,
+        level: level
+    };
+
+    localStorage.setItem("guideAssessment",
+    JSON.stringify(result));
+
+    document.getElementById("aptitudeResult").style.display = "block";
+
+    document.getElementById("aptitudeResult").innerHTML =
+    "<h3>Your Assessment Result 🎯</h3>" +
+    "<p><b>Aptitude Score:</b> " + score + "/100</p>" +
+    "<p><b>Performance:</b> " + level + "</p>" +
+    "<p><b>Interest:</b> " + escapeHTML(interest) + "</p>" +
+    "<p><b>Skills:</b> " + escapeHTML(skills) + "</p>" +
+    "<p><b>Suggested Career Areas:</b><br>" +
+    recommendations[interest] + "</p>";
+
+});
+
+
+// COURSE FINDER
+
+document.getElementById("courseForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("studentName").value.trim();
+    let qualification = document.getElementById("qualification").value;
+    let course = document.getElementById("courseChoice").value;
+
+    let courses = {
+        "Computer Science": [
+            "B.Tech Computer Science",
+            "B.Sc Computer Science",
+            "BCA"
+        ],
+        "Artificial Intelligence": [
+            "B.Tech Artificial Intelligence",
+            "B.Tech AI and Data Science",
+            "B.Sc Data Science"
+        ],
+        "Medicine": [
+            "MBBS",
+            "B.Pharm",
+            "B.Sc Nursing"
+        ],
+        "Business": [
+            "BBA",
+            "B.Com",
+            "Bachelor of Management Studies"
+        ],
+        "Design": [
+            "B.Des",
+            "BFA",
+            "B.Sc Animation"
+        ],
+        "Engineering": [
+            "B.Tech Mechanical Engineering",
+            "B.Tech Civil Engineering",
+            "B.E Electrical Engineering"
+        ]
+    };
+
+    let list = courses[course];
+
+    localStorage.setItem("guideCourse", JSON.stringify({
+        name: name,
+        qualification: qualification,
+        course: course
+    }));
+
+    document.getElementById("courseResult").style.display = "block";
+
+    document.getElementById("courseResult").innerHTML =
+    "<h3>Course Suggestions 🎓</h3>" +
+    "<p>Hello, " + escapeHTML(name) + "!</p>" +
+    "<p><b>Qualification:</b> " + escapeHTML(qualification) + "</p>" +
+    "<p><b>Selected Interest:</b> " + escapeHTML(course) + "</p>" +
+    "<p><b>Suggested Courses:</b></p><ul>" +
+    list.map(function(item) {
+        return "<li>" + item + "</li>";
+    }).join("") +
+    "</ul>" +
+    "<p><b>College Finder:</b> Search for colleges offering these courses and verify their eligibility criteria, fees and admission requirements.</p>";
+
+});
+
+
+// SCHOLARSHIP AND EXAM INFORMATION
+
+document.getElementById("scholarshipForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("scholarName").value.trim();
+    let qualification = document.getElementById("scholarQualification").value;
+    let choice = document.getElementById("choice").value;
+
+    let details = "";
+
+    if(choice === "Scholarship") {
+
+        details =
+        "<h3>Scholarship Opportunities 🏆</h3>" +
+        "<ul>" +
+        "<li>National Scholarship Portal (NSP)</li>" +
+        "<li>State Government Scholarships</li>" +
+        "<li>Institutional Scholarships</li>" +
+        "<li>Merit-based Scholarships</li>" +
+        "<li>Need-based Financial Assistance</li>" +
+        "</ul>" +
+        "<p>Check eligibility, application dates and official requirements before applying.</p>" +
+        "<a href='https://scholarships.gov.in/' target='_blank'>Visit National Scholarship Portal</a>";
+
+    }
+
+    else {
+
+        details =
+        "<h3>Entrance Exam Information 📚</h3>" +
+        "<ul>" +
+        "<li>JEE Main - Engineering</li>" +
+        "<li>NEET - Medical</li>" +
+        "<li>CUET - University Admissions</li>" +
+        "<li>CAT - Management</li>" +
+        "<li>GATE - Postgraduate Engineering</li>" +
+        "</ul>" +
+        "<p>Choose an exam based on your preferred course and eligibility.</p>" +
+        "<a href='https://jeemain.nta.nic.in/' target='_blank'>JEE Main Official Website</a><br>" +
+        "<a href='https://exams.nta.ac.in/NEET/' target='_blank'>NEET Official Website</a>";
+    }
+
+    document.getElementById("scholarResult").style.display = "block";
+
+    document.getElementById("scholarResult").innerHTML =
+    "<p>Hello, " + escapeHTML(name) + "!</p>" +
+    "<p><b>Qualification:</b> " + escapeHTML(qualification) + "</p>" +
+    details;
+
+});
+
+
+// DASHBOARD
+
+function loadDashboard() {
+
+    let student = getStudent();
+
+    let assessment = JSON.parse(
+        localStorage.getItem("guideAssessment")
+    );
+
+    let course = JSON.parse(
+        localStorage.getItem("guideCourse")
+    );
+
+    let content = "";
+
+    if(student) {
+
+        content +=
+        "<h3>Welcome, " + escapeHTML(student.name) + "! 👋</h3>" +
+        "<p><b>Age:</b> " + escapeHTML(student.age) + "</p>" +
+        "<p><b>Phone:</b> " + escapeHTML(student.phone) + "</p>" +
+        "<p><b>Email:</b> " + escapeHTML(student.email) + "</p>";
+
+    } else {
+
+        content += "<p>Please complete your registration.</p>";
+    }
+
+    content += "<hr>";
+
+    if(assessment) {
+
+        content +=
+        "<h3>Assessment Details</h3>" +
+        "<p>Aptitude Score: " + assessment.score + "/100</p>" +
+        "<p>Performance: " + escapeHTML(assessment.level) + "</p>" +
+        "<p>Interest: " + escapeHTML(assessment.interest) + "</p>";
+
+    } else {
+
+        content += "<p>Assessment not completed yet.</p>";
+    }
+
+    content += "<hr>";
+
+    if(course) {
+
+        content +=
+        "<h3>Course Details</h3>" +
+        "<p>Qualification: " + escapeHTML(course.qualification) + "</p>" +
+        "<p>Interested Course: " + escapeHTML(course.course) + "</p>";
+
+    } else {
+
+        content += "<p>Course search not completed yet.</p>";
+    }
+
+    document.getElementById("dashboardContent").innerHTML = content;
+}
+
+</script>
+
+</body>
+</html>
